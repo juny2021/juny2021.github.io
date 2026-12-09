@@ -100,6 +100,8 @@ nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}n
 .proj+.proj{margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
 .media{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(160deg,var(--bg2),var(--panel));border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:14px}
 .media video{width:100%;height:100%;border-radius:10px;object-fit:cover}
+.media.vid{padding:0;border:0;background:#000;overflow:hidden}.media iframe{width:100%;height:100%;border:0;display:block}
+.credit{font-size:13px;color:var(--mute);margin:0}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:8px}
 .proj h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 .proj ul{padding-left:1.1em;margin:14px 0}.proj li{margin-bottom:8px}
@@ -110,10 +112,10 @@ nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}n
 </style>
 <section class="band" id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="lead">Two games built in Unity, from first prototype to a playable build.</p>
+  <p class="lead">Three games built in Unity: a 3D action game, a VR game and a 2D RPG.</p>
 
   <article class="proj">
-    <div class="media"><!-- Replace this div's content with: <video src="chuan.mp4" controls poster="chuan.jpg"></video> -->Gameplay video of Chuan: Demon Slayer goes here</div>
+    <div class="media vid"><iframe src="https://www.youtube-nocookie.com/embed/mxGenwnzH0M" title="Chuan: Demon Slayer gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <div>
       <span class="tag">Final year project</span>
       <h3>Chuan: Demon Slayer</h3>
@@ -128,7 +130,22 @@ nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}n
   </article>
 
   <article class="proj">
-    <div class="media"><!-- Replace with: <video src="rpg2d.mp4" controls></video> -->Gameplay video of the 2D action RPG goes here</div>
+    <div class="media vid"><iframe src="https://www.youtube-nocookie.com/embed/IgUc42I7yHA" title="VR Alchemist gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div>
+      <span class="tag">VR game · gameplay programmer in a team of two</span>
+      <h3>VR Alchemist: Master Shop</h3>
+      <p>Run a potion shop in VR. Customers walk in and ask for a potion; you brew it by hand from ingredients and sell it for coins. I built all the gameplay systems and code; my teammate built the environment.</p>
+      <ul>
+        <li>Hands-on brewing: drop ingredients into a cauldron, stir with a physical stirrer, and get a colour change for success or failure.</li>
+        <li>NavMesh customers driven by a state machine that walks them to the counter, shows their order and takes the potion.</li>
+        <li>Coin economy for unlocking recipes and shop areas, teleport movement with fades, and object pooling.</li>
+      </ul>
+      <div class="chips"><span>Unity (URP)</span><span>C#</span><span>XR Interaction Toolkit</span><span>OpenXR</span><span>Meta Quest</span></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="media vid"><iframe src="https://www.youtube-nocookie.com/embed/2g6gMbRtaNo" title="Top-Down 2D Action RPG gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <div>
       <span class="tag">2D game</span>
       <h3>Top-down 2D action RPG</h3>
@@ -139,6 +156,7 @@ nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}n
         <li>Tilemap levels, main menu, volume settings and a game-over screen with retry.</li>
       </ul>
       <div class="chips"><span>Unity 2D</span><span>C#</span><span>Tilemap</span></div>
+      <p class="credit">A learning project. The sprites and art are third-party assets, not my own; my work is the code and level design.</p>
           </div>
   </article>
 </div></section>
@@ -182,7 +200,7 @@ nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}n
       <h3 style="margin:18px 0 16px">Skills</h3>
       <dl class="sk">
         <dt>Languages</dt><dd>C#, C++, C, Python, Java, JavaScript</dd>
-        <dt>Game development</dt><dd>Unity 6 (2D/3D), URP, Tilemap, Cinemachine, NavMesh, Animator, Input System</dd>
+        <dt>Game development</dt><dd>Unity 6 (2D/3D), URP, Tilemap, Cinemachine, NavMesh, Animator, Input System, XR Interaction Toolkit, OpenXR</dd>
         <dt>Game AI</dt><dd>Adaptive boss AI, finite state machines, NPC behaviour</dd>
         <dt>Graphics</dt><dd>Shader Graph, Amplify Shader Editor, HLSL, OpenGL, DirectX</dd>
         <dt>Tools</dt><dd>Git, GitHub, Visual Studio, Blender, AutoCAD, Photoshop</dd>
