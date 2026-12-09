@@ -4,139 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Go Jun Yang Portfolio</title>
-<meta name="claude:search" content="A one-page portfolio website for a game programmer and front-end developer. Visitors can play a small interactive demo of an adaptive boss AI, browse game projects, and find education, skills and contact links. Dark plum game-HUD look with vermilion and spirit-cyan accents, similar to a game studio's developer page.">
+<meta name="claude:search" content="A one-page portfolio website for a game programmer. A bright, animated sky hero with drifting clouds, flying birds and a giant horned boss in the haze, followed by a playable boss AI demo, three game projects with gameplay videos, a diagram of the adaptive AI, and education, skills and contact details. Light sky-blue palette with vermilion and teal accents, like a cheerful adventure game's title screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident, playful, a developer showing his enemies off.
-   IDEA: the page behaves like a boss-fight debug HUD; the visitor fights the AI.
-   PICTURE: a live observer/decision/FSM panel that counters the visitor's clicks.
-   COLOUR+TYPE: dusk plum ground, vermilion for the boss, spirit cyan for the AI; Oxanium + IBM Plex Sans.
-   LAYOUT: nav, hero split title/demo, featured project, second project, AI breakdown, about, contact. */
-:root{color-scheme:light dark;
---bg:light-dark(#f3f0f5,#1b1420);--bg2:light-dark(#e7e1ec,#241a2b);--ink:light-dark(#22172a,#f1e9f3);
---mute:light-dark(#5f5068,#b3a4ba);--line:light-dark(#cfc4d6,#3d2f47);--red:light-dark(#c4321f,#f0573f);
---cy:light-dark(#0b7f78,#5fd8cc);--panel:light-dark(#fffdfe,#150f19)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: bright and clear, an adventure game's daytime title screen, then a tidy developer's case file.
+   IDEA: the page is an open sky over the boss's mountains; everything gently moves like a living game world.
+   PICTURE: layered blue mountains, drifting clouds, a flock of birds, a horned boss looming in the haze with blinking eyes.
+   COLOUR+TYPE: sky blue ground, deep navy ink, vermilion for the boss, teal for the AI; Big Shoulders Display + Manrope.
+   LAYOUT: full-bleed sky hero, demo card overlapping it, alternating project rows that rise into view, flow diagram, about, blue contact band. */
+:root{color-scheme:light;--bg:#eaf4fd;--white:#fff;--sky:#d6eafb;--ink:#10223d;--mute:#4d6280;--line:#cfe0f2;--blue:#2d8be0;--deep:#1b5fa8;--red:#e5532f;--teal:#13a08a}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Oxanium,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}h3{font-size:22px}
-a{color:inherit}.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-.lead{color:var(--mute);max-width:62ch;margin:0 0 28px}
-:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.02;text-wrap:balance;margin:0}
+h2{font-size:clamp(38px,5.5vw,60px);margin-bottom:14px}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto}.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 40px;font-size:17px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:rgba(255,255,255,.6);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(16,34,61,.5)}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{font:800 18px Oxanium,sans-serif;text-decoration:none;margin-right:auto}
-nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}nav a.l:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
-.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:600px){nav a.l{display:none}}
+nav{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;padding:14px max(5vw,18px)}
+.logo{font:800 23px "Big Shoulders Display",sans-serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;padding:8px 0}nav a.l:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 18px}
+@media(max-width:640px){nav a.l{display:none}}
 </style>
-<nav><div class="wrap">
+<nav id="nav"><div class="wrap">
   <a class="logo" href="#top">Go Jun Yang</a>
-  <a class="l" href="#projects">Projects</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
+  <a class="l" href="#demo">Demo</a><a class="l" href="#projects">Projects</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
   <a class="btn solid" href="resume.pdf">Resume</a>
 </div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:18px}
-.hero p{font-size:18px;color:var(--mute);max-width:34ch;margin:0 0 24px}
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(234,244,253,.88) 0%,rgba(234,244,253,.5) 40%,rgba(234,244,253,0) 66%),linear-gradient(0deg,var(--bg) 0%,rgba(234,244,253,0) 26%)}
+.hero .wrap{width:100%;padding:150px max(5vw,18px) clamp(120px,14vw,190px)}
+.hero h1{font-size:clamp(56px,8.6vw,112px);max-width:9ch;margin-bottom:22px;color:var(--ink)}
+.hero p{max-width:40ch;font-size:clamp(17px,1.6vw,19px);color:#2b3f5c;margin:0 0 30px;font-weight:500}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hud{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px);box-shadow:0 18px 0 -8px var(--bg2)}
-.hud-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.hud-top b{font:700 18px Oxanium,sans-serif}.hud-top span{color:var(--mute);font-size:13px}
-.boss{display:flex;align-items:center;gap:14px;padding:14px;border-radius:10px;background:var(--bg2);margin-bottom:16px}
-.boss svg{flex:none;width:64px;height:64px}
-.say{font:600 17px Oxanium,sans-serif;min-height:2.4em;display:flex;align-items:center}
-.say.hit{color:var(--red)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.cap{font-size:13px;color:var(--mute);margin:0 0 8px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 1.6em;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
-.track{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
-.fill{height:100%;width:0;background:var(--cy);transition:width .35s}
-.fill.hot{background:var(--red)}.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.ring{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.st{font-size:12px;text-align:center;padding:7px 2px;border-radius:6px;border:1px solid var(--line);color:var(--mute);line-height:1.2;transition:background .2s,color .2s}
-.st.on{background:var(--cy);border-color:var(--cy);color:var(--panel);font-weight:600}
-.st.on.ctr{background:var(--red);border-color:var(--red);color:#fff}
-.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.moves button{min-height:48px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
-.moves button:active{transform:translateY(2px)}
-.note{font-size:13px;color:var(--mute);margin:12px 0 0}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero p{max-width:none}}
-@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}.ring{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.hero .wrap>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero p{animation-delay:.15s}.hero .cta{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.cl{animation:drift linear infinite}.c1{animation-duration:70s}.c2{animation-duration:95s;animation-delay:-40s}.c3{animation-duration:120s;animation-delay:-80s}.c4{animation-duration:85s;animation-delay:-20s}
+@keyframes drift{from{transform:translateX(-500px)}to{transform:translateX(1900px)}}
+.birds{animation:fly 26s linear infinite}@keyframes fly{from{transform:translate(-200px,80px)}to{transform:translate(1700px,-60px)}}
+.wing{transform-box:fill-box;transform-origin:center;animation:flap .5s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(.35)}}
+.boss{animation:breathe 6s ease-in-out infinite}@keyframes breathe{50%{transform:translateY(-10px)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.sun{animation:pulse 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{50%{transform:scale(1.06);opacity:.85}}
+@media(max-width:700px){.scene{right:auto;left:50%;width:auto;aspect-ratio:1440/880;transform:translateX(-74%)}.hero::after{background:linear-gradient(0deg,var(--bg) 10%,rgba(234,244,253,.78) 55%,rgba(234,244,253,.2) 100%)}.hero .wrap{padding-bottom:110px}}
 </style>
-<header class="band" id="top"><div class="wrap hero">
-  <div>
+<header class="hero" id="top">
+  <svg class="scene" viewBox="0 0 1440 880" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb2f0"/><stop offset=".55" stop-color="#a9d6f7"/><stop offset="1" stop-color="#eef7fe"/></linearGradient>
+      <radialGradient id="sunG"><stop offset="0" stop-color="#fff8dc"/><stop offset=".35" stop-color="#fff1b8" stop-opacity=".9"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7fe" stop-opacity="0"/><stop offset=".6" stop-color="#eef7fe" stop-opacity=".75"/><stop offset="1" stop-color="#eef7fe" stop-opacity="0"/></linearGradient>
+      <g id="cloud"><ellipse cx="0" cy="0" rx="90" ry="34"/><ellipse cx="-55" cy="10" rx="60" ry="26"/><ellipse cx="60" cy="12" rx="64" ry="24"/><ellipse cx="10" cy="-22" rx="52" ry="34"/></g>
+    </defs>
+    <rect width="1440" height="880" fill="url(#sky)"/>
+    <circle class="sun" cx="1250" cy="170" r="190" fill="url(#sunG)"/>
+    <circle cx="1250" cy="170" r="58" fill="#fffbe9"/>
+    <g fill="#fff" opacity=".95">
+      <use class="cl c1" href="#cloud" x="0" y="140"/>
+      <use class="cl c3" href="#cloud" x="0" y="250" transform="scale(1.3)"/>
+    </g>
+    <g class="boss">
+      <path d="M820 880C850 660 950 600 1000 580C988 530 984 495 996 462C956 438 918 386 904 318C952 362 990 392 1014 404C1026 382 1050 370 1080 370C1110 370 1134 382 1146 404C1170 392 1208 362 1256 318C1242 386 1204 438 1164 462C1176 495 1172 530 1160 580C1210 600 1310 660 1340 880Z" fill="#6d93c2"/>
+      <ellipse class="eye" cx="1050" cy="452" rx="10" ry="5" fill="#e5532f"/><ellipse class="eye" cx="1110" cy="452" rx="10" ry="5" fill="#e5532f"/>
+    </g>
+    <rect y="420" width="1440" height="260" fill="url(#haze)"/>
+    <g fill="#fff" opacity=".9"><use class="cl c2" href="#cloud" x="0" y="420" transform="scale(.9)"/></g>
+    <g class="birds" fill="none" stroke="#1d3557" stroke-width="3" stroke-linecap="round">
+      <path class="wing" d="M200 260q10-10 20 0q10-10 20 0"/>
+      <path class="wing" d="M250 240q8-8 16 0q8-8 16 0" style="animation-delay:.15s"/>
+      <path class="wing" d="M232 290q7-7 14 0q7-7 14 0" style="animation-delay:.3s"/>
+    </g>
+    <path d="M0 640L120 560L230 610L360 520L480 590L600 530L720 600L860 540L980 610L1100 560L1240 620L1360 570L1440 600V880H0Z" fill="#8fbbe2"/>
+    <path d="M0 720L140 660L250 700L390 640L520 700L640 655L780 715L900 670L1040 730L1180 680L1320 735L1440 700V880H0Z" fill="#5e94c8"/>
+    <g fill="#fff" opacity=".85"><use class="cl c4" href="#cloud" x="0" y="700" transform="scale(.8)"/></g>
+    <path d="M560 880L610 770L690 742L760 748L800 730L846 760L880 880Z" fill="#2f5e91"/>
+    <g fill="#10223d"><path d="M768 735c-3-26 2-44 12-50 10 6 15 24 12 50z"/><circle cx="780" cy="676" r="9"/><path d="M772 700l-26 34 5 3 25-31z"/></g>
+    <path d="M794 704L862 618" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M790 700L800 690" stroke="#e5532f" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap">
     <h1>I build enemies that learn how you play.</h1>
-    <p>I'm Go Jun Yang, a game programmer and front-end developer finishing Computer Science at TAR UMT. I work in Unity and C#, from combat and gameplay systems to boss AI and shaders.</p>
-    <div class="cta"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+    <p>I'm Go Jun Yang, a game programmer finishing Computer Science at TAR UMT. I work in Unity and C#, from combat and gameplay systems to boss AI, VR interaction and shaders.</p>
+    <div class="cta"><a class="btn solid" href="#projects">See my games</a><a class="btn" href="#demo">Fight the boss</a></div>
   </div>
-  <div class="hud" aria-label="Interactive boss AI demo">
-    <div class="hud-top"><b>Try to beat the boss</b><span>Repeat a move and see what happens</span></div>
-    <div class="boss">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14l12 10M56 14L44 24" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><path d="M14 30c0-12 8-18 18-18s18 6 18 18v10c0 8-8 14-18 14s-18-6-18-14z" fill="var(--red)"/><path d="M22 34l8 3M42 34l-8 3" stroke="var(--panel)" stroke-width="4" stroke-linecap="round"/><path d="M26 46h12" stroke="var(--panel)" stroke-width="3" stroke-linecap="round"/></svg>
-      <div class="say" id="say" aria-live="polite">The boss is watching.</div>
-    </div>
-    <div class="cols">
-      <div><p class="cap">Observer: your moves in the last 10 seconds</p><div id="bars"></div></div>
-      <div><p class="cap">Boss state machine</p><div class="ring" id="ring"></div></div>
-    </div>
-    <div class="moves" id="moves"></div>
-    <p class="note">A simplified version of the AI in my final year project.</p>
-  </div>
-</div></header>
+</header>
 
 <style>
-.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:28px}
-.proj+.proj{margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
-.media{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(160deg,var(--bg2),var(--panel));border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:14px}
-.media video{width:100%;height:100%;border-radius:10px;object-fit:cover}
-.media.vid{padding:0;border:0;background:#000;overflow:hidden}.media iframe{width:100%;height:100%;border:0;display:block}
-.credit{font-size:13px;color:var(--mute);margin:0}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:8px}
-.proj h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
-.proj ul{padding-left:1.1em;margin:14px 0}.proj li{margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
-.chips span{font-size:13px;padding:4px 10px;border-radius:20px;background:var(--bg2)}
-.links{display:flex;gap:10px;flex-wrap:wrap}
-@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
+.demo{position:relative;z-index:2;margin-top:-90px;padding:0 max(5vw,18px)}
+.hud{max-width:1180px;margin:0 auto;background:var(--white);border-radius:20px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 70px -30px rgba(27,95,168,.45),0 0 0 1px var(--line)}
+.hud-top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hud-top h2{font-size:clamp(30px,3.6vw,40px);margin:0}.hud-top span{color:var(--mute);font-size:14px}
+.grid3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);align-items:start}
+.bossbox{display:flex;gap:14px;align-items:center;padding:16px;border-radius:14px;background:#fff1ec;border:1px solid #ffd3c6}
+.bossbox svg{flex:none;width:58px;height:58px;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+.bossbox.shake svg{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-5px) rotate(-6deg)}40%,80%{transform:translateX(5px) rotate(6deg)}}
+.say{font:700 20px/1.25 "Big Shoulders Display",sans-serif;min-height:2.5em;display:flex;align-items:center}.say.hit{color:var(--red)}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.moves button{min-height:50px;border-radius:12px;border:2px solid var(--line);background:#f4f9fe;color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.moves button:hover{border-color:var(--blue);background:#e8f3fd;transform:translateY(-2px)}.moves button:active{transform:translateY(1px)}
+.cap{font-size:13px;color:var(--mute);margin:0 0 12px;font-weight:600}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 1.4em;gap:10px;align-items:center;font-size:14px;margin-bottom:12px}
+.track{height:10px;border-radius:5px;background:#e6eff8;overflow:hidden}
+.fill{height:100%;width:0;background:var(--teal);border-radius:5px;transition:width .35s,background .3s}.fill.hot{background:var(--red)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.st{font-size:13px;padding:6px 10px;border-radius:8px;color:var(--mute);background:#f4f9fe;border:1px solid var(--line);transition:background .25s,color .25s,transform .25s}
+.st.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700;transform:scale(1.04)}.st.on.ctr{background:var(--red);border-color:var(--red)}
+.note{font-size:13px;color:var(--mute);margin:18px 0 0}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>:first-child{grid-column:1/-1}}
+@media(max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}.demo{margin-top:-60px}}
 </style>
-<section class="band" id="projects"><div class="wrap">
-  <h2>Projects</h2>
-  <p class="lead">Three games built in Unity: a 3D action game, a VR game and a 2D RPG.</p>
-
-  <article class="proj">
-    <div class="media vid"><iframe src="https://www.youtube-nocookie.com/embed/mxGenwnzH0M" title="Chuan: Demon Slayer gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+<section class="demo" id="demo" aria-label="Interactive boss AI demo"><div class="hud">
+  <div class="hud-top"><h2>Try to beat the boss</h2><span>Repeat the same move and watch it adapt</span></div>
+  <div class="grid3">
     <div>
-      <span class="tag">Final year project</span>
+      <div class="bossbox" id="bossbox">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12c4 8 9 12 14 14M54 12c-4 8-9 12-14 14" stroke="#e5532f" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M16 32c0-11 7-17 16-17s16 6 16 17v8c0 9-7 15-16 15s-16-6-16-15z" fill="#e5532f"/><path d="M23 35l7 2.5M41 35l-7 2.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+        <div class="say" id="say" aria-live="polite">The boss is watching.</div>
+      </div>
+      <div class="moves" id="moves"></div>
+    </div>
+    <div><p class="cap">Observer: your moves in the last 10 seconds</p><div id="bars"></div></div>
+    <div><p class="cap">Boss state machine</p><div class="ring" id="ring"></div></div>
+  </div>
+  <p class="note">A simplified version of the AI in my final year project.</p>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(26px,4vw,60px);align-items:center;margin-top:clamp(48px,6vw,84px)}
+.proj:nth-of-type(even) .frame{order:2}
+.frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#cfe0f2;box-shadow:0 30px 60px -28px rgba(27,95,168,.55);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.frame:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 40px 70px -28px rgba(27,95,168,.65)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kicker{font-size:14px;font-weight:700;color:var(--blue);margin:0 0 10px}
+.proj h3{font-size:clamp(34px,4vw,48px);margin-bottom:14px}
+.proj p{color:#2b3f5c;margin:0 0 14px}
+.proj ul{list-style:none;padding:0;margin:0 0 18px}
+.proj li{position:relative;padding-left:20px;margin-bottom:9px;color:var(--mute);font-size:15.5px}
+.proj li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--sky);color:var(--deep)}
+.credit{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:880px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .frame{order:0}}
+</style>
+<section class="band" id="projects" style="background:var(--white)"><div class="wrap">
+  <h2 class="rv">Selected games</h2>
+  <p class="lead rv">Three games built in Unity: a 3D action game, a VR game and a 2D RPG.</p>
+
+  <article class="proj rv">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/mxGenwnzH0M" title="Chuan: Demon Slayer gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div>
+      <p class="kicker">Final year project</p>
       <h3>Chuan: Demon Slayer</h3>
       <p>A single-player third-person action game. Combat, exploration, puzzles and story share one persistent state across a mine, a road, a town and a secret realm, leading to two boss fights and two endings.</p>
       <ul>
         <li>Adaptive boss AI that spots the player's repeated tactics and picks counters to them.</li>
-        <li>Two bosses share one decision layer but react differently, each through a table-driven 10-state FSM.</li>
+        <li>Two bosses share one decision layer but fight differently, each through a table-driven 10-state FSM.</li>
         <li>Custom shaders in Shader Graph, Amplify Shader Editor and HLSL.</li>
       </ul>
       <div class="chips"><span>Unity 6 (URP)</span><span>C#</span><span>Shader Graph</span><span>HLSL</span><span>Game AI</span></div>
     </div>
   </article>
 
-  <article class="proj">
-    <div class="media vid"><iframe src="https://www.youtube-nocookie.com/embed/IgUc42I7yHA" title="VR Alchemist gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <article class="proj rv">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/IgUc42I7yHA" title="VR Alchemist gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <div>
-      <span class="tag">VR game · gameplay programmer in a team of two</span>
+      <p class="kicker">VR game, gameplay programmer in a team of two</p>
       <h3>VR Alchemist: Master Shop</h3>
-      <p>Run a potion shop in VR. Customers walk in and ask for a potion; you brew it by hand from ingredients and sell it for coins. I built all the gameplay systems and code; my teammate built the environment.</p>
+      <p>Run a potion shop in VR. Customers walk in and ask for a potion; you brew it by hand and sell it for coins. I built all the gameplay systems and code; my teammate built the environment.</p>
       <ul>
-        <li>Hands-on brewing: drop ingredients into a cauldron, stir with a physical stirrer, and get a colour change for success or failure.</li>
+        <li>Hands-on brewing: drop ingredients into a cauldron, stir with a physical stirrer, and see the colour change for success or failure.</li>
         <li>NavMesh customers driven by a state machine that walks them to the counter, shows their order and takes the potion.</li>
         <li>Coin economy for unlocking recipes and shop areas, teleport movement with fades, and object pooling.</li>
       </ul>
@@ -144,10 +198,10 @@ nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}n
     </div>
   </article>
 
-  <article class="proj">
-    <div class="media vid"><iframe src="https://www.youtube-nocookie.com/embed/2g6gMbRtaNo" title="Top-Down 2D Action RPG gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <article class="proj rv">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/2g6gMbRtaNo" title="Top-Down 2D Action RPG gameplay" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <div>
-      <span class="tag">2D game</span>
+      <p class="kicker">2D game</p>
       <h3>Top-down 2D action RPG</h3>
       <p>An adventure through a village, an overworld and a mine dungeon that ends in a boss fight.</p>
       <ul>
@@ -157,50 +211,69 @@ nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}n
       </ul>
       <div class="chips"><span>Unity 2D</span><span>C#</span><span>Tilemap</span></div>
       <p class="credit">A learning project. The sprites and art are third-party assets, not my own; my work is the code and level design.</p>
-          </div>
+    </div>
   </article>
 </div></section>
 
 <style>
-.ai{background:var(--bg2)}
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
-.steps li{background:var(--panel);border-radius:12px;padding:22px;border-top:4px solid var(--cy);counter-increment:s}
-.steps li:last-child{border-top-color:var(--red)}
-.steps li::before{content:"Layer " counter(s);display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
-.steps h3{margin-bottom:8px}.steps p{margin:0;color:var(--mute)}
-@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.ai{background:var(--sky)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1.15fr);align-items:stretch}
+.node{background:var(--white);border-radius:16px;padding:24px;box-shadow:0 16px 40px -24px rgba(27,95,168,.5)}
+.node b{display:block;font:800 28px/1.05 "Big Shoulders Display",sans-serif;margin-bottom:8px}
+.node p{margin:0;color:var(--mute);font-size:15px}
+.node small{display:block;font-size:13px;color:var(--teal);font-weight:700;margin-bottom:8px}
+.arrow{display:grid;place-items:center;color:var(--blue)}
+.arrow svg{width:30px;height:16px;overflow:visible}
+.arrow path{stroke-dasharray:6 5;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-11}}
+.fsm{display:grid;gap:10px}.fsm .node{padding:18px 22px;border-left:4px solid var(--red)}.fsm .node small{color:var(--red)}.fsm .node b{font-size:24px}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{height:44px}.arrow svg{transform:rotate(90deg)}}
 </style>
 <section class="band ai"><div class="wrap">
-  <h2>How the boss AI works</h2>
-  <p class="lead">Three layers turn what the player does into what the boss does next. A new boss only needs its own state table and list of counters.</p>
-  <ol class="steps">
-    <li><h3>Observer</h3><p>Records the player's actions over a 10-second rolling window and classifies the tactics they keep repeating.</p></li>
-    <li><h3>Decision layer</h3><p>Picks a counter to that tactic. Each counter has a tunable chance, a cooldown and a repeat limit, so the boss stays fair and hard to predict.</p></li>
-    <li><h3>State machine</h3><p>Each boss carries out the counter through its own table-driven 10-state FSM, so the two bosses fight in different ways.</p></li>
-  </ol>
+  <h2 class="rv">How the boss AI works</h2>
+  <p class="lead rv">Three layers turn what the player does into what the boss does next. A new boss only needs its own state table and list of counters.</p>
+  <div class="flow rv">
+    <div class="node"><small>Watches</small><b>Observer</b><p>Records the player's actions over a 10-second rolling window and classifies the tactics they keep repeating.</p></div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 16"><path d="M0 8h26" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M20 2l6 6-6 6" stroke="currentColor" stroke-width="2.5" fill="none" style="animation:none;stroke-dasharray:none"/></svg></div>
+    <div class="node"><small>Decides</small><b>Decision layer</b><p>Picks a counter, gated by a tunable chance, a cooldown and a repeat limit, so the boss stays fair and hard to predict.</p></div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 30 16"><path d="M0 8h26" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M20 2l6 6-6 6" stroke="currentColor" stroke-width="2.5" fill="none" style="animation:none;stroke-dasharray:none"/></svg></div>
+    <div class="fsm">
+      <div class="node"><small>Acts</small><b>Boss 1 state machine</b><p>Table-driven, 10 states.</p></div>
+      <div class="node"><small>Acts</small><b>Boss 2 state machine</b><p>Same layers, different counters.</p></div>
+    </div>
+  </div>
 </div></section>
 
 <style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.item{margin-bottom:22px}.item b{display:block;font-size:17px}.item span{color:var(--mute);font-size:15px}
-.sk{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 14px;font-size:15px;margin:0}
-.sk dt{font-weight:600}.sk dd{margin:0 0 10px;color:var(--mute)}
-@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.sk{grid-template-columns:minmax(0,1fr)}.sk dd{margin-bottom:12px}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.about h3{font-size:30px;margin:6px 0 24px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--white);border:3px solid var(--blue)}
+.tl time{display:block;font-size:13px;color:var(--blue);font-weight:700;margin-bottom:2px}
+.tl b{display:block;font-size:17px;line-height:1.35}.tl span{color:var(--mute);font-size:15px}
+.sk{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 18px;margin:0}
+.sk dt{font-weight:700;padding:12px 0;border-top:1px solid var(--line)}
+.sk dd{margin:0;color:var(--mute);padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.sk{grid-template-columns:minmax(0,1fr)}.sk dd{border-top:0;padding-top:0}}
 </style>
-<section class="band" id="about"><div class="wrap">
-  <h2>About me</h2>
+<section class="band" id="about" style="background:var(--white)"><div class="wrap">
+  <h2 class="rv">About me</h2>
   <div class="about">
-    <div>
-      <h3 style="margin:18px 0 16px">Education and experience</h3>
-      <div class="item"><b>Bachelor of Computer Science (Honours), Interactive Software Technology</b><span>TAR UMT, Kuala Lumpur · Jun 2025 to Jun 2027 (expected)</span></div>
-      <div class="item"><b>Diploma in Computer Science</b><span>TAR UMT · 2022 to 2025</span></div>
-      <div class="item"><b>Research and Development Intern</b><span>Intergo Furniture Sdn Bhd, Muar · Nov 2023 to Jan 2024. Measured products, drew dimensioned AutoCAD drawings and kept bills of materials up to date.</span></div>
+    <div class="rv">
+      <h3>Education and experience</h3>
+      <ol class="tl">
+        <li><time>Jun 2025 to Jun 2027 (expected)</time><b>Bachelor of Computer Science (Honours), Interactive Software Technology</b><span>TAR UMT, Kuala Lumpur</span></li>
+        <li><time>2022 to 2025</time><b>Diploma in Computer Science</b><span>TAR UMT</span></li>
+        <li><time>Nov 2023 to Jan 2024</time><b>Research and Development Intern</b><span>Intergo Furniture Sdn Bhd, Muar. Measured products, drew dimensioned AutoCAD drawings and kept bills of materials up to date.</span></li>
+      </ol>
     </div>
-    <div>
-      <h3 style="margin:18px 0 16px">Skills</h3>
+    <div class="rv">
+      <h3>Skills</h3>
       <dl class="sk">
         <dt>Languages</dt><dd>C#, C++, C, Python, Java, JavaScript</dd>
-        <dt>Game development</dt><dd>Unity 6 (2D/3D), URP, Tilemap, Cinemachine, NavMesh, Animator, Input System, XR Interaction Toolkit, OpenXR</dd>
+        <dt>Game development</dt><dd>Unity 6 (2D/3D), URP, Tilemap, Cinemachine, NavMesh, Animator, Input System</dd>
+        <dt>VR</dt><dd>XR Interaction Toolkit, OpenXR, Meta Quest</dd>
         <dt>Game AI</dt><dd>Adaptive boss AI, finite state machines, NPC behaviour</dd>
         <dt>Graphics</dt><dd>Shader Graph, Amplify Shader Editor, HLSL, OpenGL, DirectX</dd>
         <dt>Tools</dt><dd>Git, GitHub, Visual Studio, Blender, AutoCAD, Photoshop</dd>
@@ -211,26 +284,41 @@ nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}n
 </div></section>
 
 <style>
-.contact{background:var(--red);color:#fff}
-.contact h2{font-size:clamp(32px,5vw,52px)}
-.contact p{max-width:52ch;opacity:.92}
-.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.contact .btn{border-color:#fff;color:#fff}.contact .btn.solid{background:#fff;color:#a32616}
-footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+.contact{background:linear-gradient(160deg,var(--blue),var(--deep));color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.contact .sky2{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.contact h2{font-size:clamp(44px,7vw,88px);max-width:12ch}
+.contact p{max-width:48ch;font-size:18px;color:#e3f0fc;margin:0}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.contact .btn{border-color:#fff;color:#fff;background:transparent}
+.contact .btn.solid{background:#fff;color:var(--deep);border-color:#fff}
+footer{padding:26px max(5vw,18px);font-size:14px;color:var(--mute);text-align:center}
 </style>
-<section class="band contact" id="contact"><div class="wrap">
-  <h2>Looking for a junior game programmer?</h2>
-  <p>I'm open to junior game programmer and front-end developer roles. Email me at garenajong@gmail.com or call +60 10-535 8699.</p>
-  <div class="row">
-    <a class="btn solid" href="mailto:garenajong@gmail.com">Email me</a>
-    <a class="btn" href="resume.pdf">Download resume</a>
-    <a class="btn" href="https://github.com/juny2021">GitHub</a>
+<section class="band contact" id="contact">
+  <svg class="sky2" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" opacity=".14"><use class="cl c2" href="#cloud" x="0" y="120"/><use class="cl c4" href="#cloud" x="0" y="420" transform="scale(1.4)"/></g></svg>
+  <div class="wrap">
+    <h2 class="rv">Looking for a junior game programmer?</h2>
+    <p class="rv">I'm open to junior game programmer and front-end developer roles. Email me at garenajong@gmail.com or call +60 10-535 8699.</p>
+    <div class="row rv">
+      <a class="btn solid" href="mailto:garenajong@gmail.com">Email me</a>
+      <a class="btn" href="resume.pdf">Download resume</a>
+      <a class="btn" href="https://github.com/juny2021">GitHub</a>
+    </div>
   </div>
-</div></section>
+</section>
 <footer>Go Jun Yang · Kuala Lumpur, Malaysia</footer>
 
 <script>
 {
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',window.scrollY>40);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const rvs=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15});
+  rvs.forEach(el=>io.observe(el));
+}else rvs.forEach(el=>el.classList.add('in'));
+
 const T=[
  {k:'atk',name:'Attack',label:'Rushing in',counter:'Parry',line:'You keep rushing in. The boss parries.'},
  {k:'dod',name:'Dodge',label:'Dodging',counter:'Delayed strike',line:'You dodge too early. The boss delays its strike.'},
@@ -239,11 +327,12 @@ const T=[
 const STATES=['Idle','Chase','Strafe','Light hit','Heavy hit','Parry','Delayed strike','Gap-close dash','Recover','Stagger'];
 const WIN=10000,NEED=3,CD=4000;
 let log=[],last={},lastPick=null,repeat=0,timer=null;
-const bars=document.getElementById('bars'),ring=document.getElementById('ring'),say=document.getElementById('say'),moves=document.getElementById('moves');
+const bars=document.getElementById('bars'),ring=document.getElementById('ring'),say=document.getElementById('say'),moves=document.getElementById('moves'),box=document.getElementById('bossbox');
 bars.innerHTML=T.map(t=>`<div class="bar"><span>${t.label}</span><div class="track"><div class="fill" id="f-${t.k}"></div></div><em id="n-${t.k}">0</em></div>`).join('');
 ring.innerHTML=STATES.map((s,i)=>`<div class="st" id="s${i}">${s}</div>`).join('');
 moves.innerHTML=T.map(t=>`<button type="button" data-k="${t.k}">${t.name}</button>`).join('');
 function state(name,ctr){document.querySelectorAll('.st').forEach(e=>e.classList.remove('on','ctr'));const i=STATES.indexOf(name);if(i>=0){const e=document.getElementById('s'+i);e.classList.add('on');if(ctr)e.classList.add('ctr')}}
+function shake(){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')}
 function draw(){const now=Date.now();log=log.filter(e=>now-e.t<WIN);
  for(const t of T){const n=log.filter(e=>e.k===t.k).length;document.getElementById('n-'+t.k).textContent=n;const f=document.getElementById('f-'+t.k);f.style.width=Math.min(100,n/5*100)+'%';f.classList.toggle('hot',n>=NEED)}}
 function act(k){const now=Date.now();log.push({k,t:now});draw();
@@ -251,7 +340,7 @@ function act(k){const now=Date.now();log.push({k,t:now});draw();
  const ready=!last[k]||now-last[k]>CD;
  if(n>=NEED&&ready){repeat=lastPick===k?repeat+1:1;
   if(repeat>2){say.textContent='The boss holds back so it stays unpredictable.';say.classList.remove('hit');state('Strafe');lastPick=null;return}
-  last[k]=now;lastPick=k;say.textContent=t.line;say.classList.add('hit');state(t.counter,true);
+  last[k]=now;lastPick=k;say.textContent=t.line;say.classList.add('hit');state(t.counter,true);shake();
   clearTimeout(timer);timer=setTimeout(()=>{state('Recover');say.classList.remove('hit');say.textContent='The boss recovers and keeps watching.'},1600)}
  else{say.classList.remove('hit');say.textContent=n>=NEED?'Counter on cooldown. The boss waits for an opening.':'The boss is watching: '+t.label.toLowerCase()+'.';state(k==='far'?'Chase':k==='dod'?'Light hit':'Heavy hit')}}
 moves.addEventListener('click',e=>{const b=e.target.closest('button');if(b)act(b.dataset.k)});
