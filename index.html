@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go Jun Yang Portfolio</title>
+<meta name="claude:search" content="A one-page portfolio website for a game programmer and front-end developer. Visitors can play a small interactive demo of an adaptive boss AI, browse game projects, and find education, skills and contact links. Dark plum game-HUD look with vermilion and spirit-cyan accents, similar to a game studio's developer page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, playful, a developer showing his enemies off.
+   IDEA: the page behaves like a boss-fight debug HUD; the visitor fights the AI.
+   PICTURE: a live observer/decision/FSM panel that counters the visitor's clicks.
+   COLOUR+TYPE: dusk plum ground, vermilion for the boss, spirit cyan for the AI; Oxanium + IBM Plex Sans.
+   LAYOUT: nav, hero split title/demo, featured project, second project, AI breakdown, about, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f0f5,#1b1420);--bg2:light-dark(#e7e1ec,#241a2b);--ink:light-dark(#22172a,#f1e9f3);
+--mute:light-dark(#5f5068,#b3a4ba);--line:light-dark(#cfc4d6,#3d2f47);--red:light-dark(#c4321f,#f0573f);
+--cy:light-dark(#0b7f78,#5fd8cc);--panel:light-dark(#fffdfe,#150f19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oxanium,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}h3{font-size:22px}
+a{color:inherit}.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 28px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 18px Oxanium,sans-serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 2px}nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:600px){nav a.l{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Go Jun Yang</a>
+  <a class="l" href="#projects">Projects</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
+  <a class="btn solid" href="resume.pdf">Resume</a>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);margin-bottom:18px}
+.hero p{font-size:18px;color:var(--mute);max-width:34ch;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hud{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px);box-shadow:0 18px 0 -8px var(--bg2)}
+.hud-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hud-top b{font:700 18px Oxanium,sans-serif}.hud-top span{color:var(--mute);font-size:13px}
+.boss{display:flex;align-items:center;gap:14px;padding:14px;border-radius:10px;background:var(--bg2);margin-bottom:16px}
+.boss svg{flex:none;width:64px;height:64px}
+.say{font:600 17px Oxanium,sans-serif;min-height:2.4em;display:flex;align-items:center}
+.say.hit{color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cap{font-size:13px;color:var(--mute);margin:0 0 8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 1.6em;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.track{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
+.fill{height:100%;width:0;background:var(--cy);transition:width .35s}
+.fill.hot{background:var(--red)}.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.ring{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.st{font-size:12px;text-align:center;padding:7px 2px;border-radius:6px;border:1px solid var(--line);color:var(--mute);line-height:1.2;transition:background .2s,color .2s}
+.st.on{background:var(--cy);border-color:var(--cy);color:var(--panel);font-weight:600}
+.st.on.ctr{background:var(--red);border-color:var(--red);color:#fff}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.moves button{min-height:48px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.moves button:active{transform:translateY(2px)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero p{max-width:none}}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}.ring{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>I build enemies that learn how you play.</h1>
+    <p>I'm Go Jun Yang, a game programmer and front-end developer finishing Computer Science at TAR UMT. I work in Unity and C#, from combat and gameplay systems to boss AI and shaders.</p>
+    <div class="cta"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="hud" aria-label="Interactive boss AI demo">
+    <div class="hud-top"><b>Try to beat the boss</b><span>Repeat a move and see what happens</span></div>
+    <div class="boss">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14l12 10M56 14L44 24" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><path d="M14 30c0-12 8-18 18-18s18 6 18 18v10c0 8-8 14-18 14s-18-6-18-14z" fill="var(--red)"/><path d="M22 34l8 3M42 34l-8 3" stroke="var(--panel)" stroke-width="4" stroke-linecap="round"/><path d="M26 46h12" stroke="var(--panel)" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="say" id="say" aria-live="polite">The boss is watching.</div>
+    </div>
+    <div class="cols">
+      <div><p class="cap">Observer: your moves in the last 10 seconds</p><div id="bars"></div></div>
+      <div><p class="cap">Boss state machine</p><div class="ring" id="ring"></div></div>
+    </div>
+    <div class="moves" id="moves"></div>
+    <p class="note">A simplified version of the AI in my final year project.</p>
+  </div>
+</div></header>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:28px}
+.proj+.proj{margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
+.media{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(160deg,var(--bg2),var(--panel));border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:14px}
+.media video{width:100%;height:100%;border-radius:10px;object-fit:cover}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:8px}
+.proj h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.proj ul{padding-left:1.1em;margin:14px 0}.proj li{margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:20px;background:var(--bg2)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">Two games built in Unity, from first prototype to a playable build.</p>
+
+  <article class="proj">
+    <div class="media"><!-- Replace this div's content with: <video src="chuan.mp4" controls poster="chuan.jpg"></video> -->Gameplay video of Chuan: Demon Slayer goes here</div>
+    <div>
+      <span class="tag">Final year project</span>
+      <h3>Chuan: Demon Slayer</h3>
+      <p>A single-player third-person action game. Combat, exploration, puzzles and story share one persistent state across a mine, a road, a town and a secret realm, leading to two boss fights and two endings.</p>
+      <ul>
+        <li>Adaptive boss AI that spots the player's repeated tactics and picks counters to them.</li>
+        <li>Two bosses share one decision layer but react differently, each through a table-driven 10-state FSM.</li>
+        <li>Custom shaders in Shader Graph, Amplify Shader Editor and HLSL.</li>
+      </ul>
+      <div class="chips"><span>Unity 6 (URP)</span><span>C#</span><span>Shader Graph</span><span>HLSL</span><span>Game AI</span></div>
+      <div class="links"><a class="btn solid" href="#">Download build</a><a class="btn" href="#">Source on GitHub</a></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="media"><!-- Replace with: <video src="rpg2d.mp4" controls></video> -->Gameplay video of the 2D action RPG goes here</div>
+    <div>
+      <span class="tag">2D game</span>
+      <h3>Top-down 2D action RPG</h3>
+      <p>An adventure through a village, an overworld and a mine dungeon that ends in a boss fight.</p>
+      <ul>
+        <li>Player movement, melee combat and skeleton enemies.</li>
+        <li>Heart-based health HUD, NPC dialogue and scene transitions.</li>
+        <li>Tilemap levels, main menu, volume settings and a game-over screen with retry.</li>
+      </ul>
+      <div class="chips"><span>Unity 2D</span><span>C#</span><span>Tilemap</span></div>
+      <div class="links"><a class="btn solid" href="#">Play on itch.io</a><a class="btn" href="#">Source on GitHub</a></div>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.ai{background:var(--bg2)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{background:var(--panel);border-radius:12px;padding:22px;border-top:4px solid var(--cy);counter-increment:s}
+.steps li:last-child{border-top-color:var(--red)}
+.steps li::before{content:"Layer " counter(s);display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.steps h3{margin-bottom:8px}.steps p{margin:0;color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ai"><div class="wrap">
+  <h2>How the boss AI works</h2>
+  <p class="lead">Three layers turn what the player does into what the boss does next. A new boss only needs its own state table and list of counters.</p>
+  <ol class="steps">
+    <li><h3>Observer</h3><p>Records the player's actions over a 10-second rolling window and classifies the tactics they keep repeating.</p></li>
+    <li><h3>Decision layer</h3><p>Picks a counter to that tactic. Each counter has a tunable chance, a cooldown and a repeat limit, so the boss stays fair and hard to predict.</p></li>
+    <li><h3>State machine</h3><p>Each boss carries out the counter through its own table-driven 10-state FSM, so the two bosses fight in different ways.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.item{margin-bottom:22px}.item b{display:block;font-size:17px}.item span{color:var(--mute);font-size:15px}
+.sk{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 14px;font-size:15px;margin:0}
+.sk dt{font-weight:600}.sk dd{margin:0 0 10px;color:var(--mute)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.sk{grid-template-columns:minmax(0,1fr)}.sk dd{margin-bottom:12px}}
+</style>
+<section class="band" id="about"><div class="wrap">
+  <h2>About me</h2>
+  <div class="about">
+    <div>
+      <h3 style="margin:18px 0 16px">Education and experience</h3>
+      <div class="item"><b>Bachelor of Computer Science (Honours), Interactive Software Technology</b><span>TAR UMT, Kuala Lumpur · Jun 2025 to Jun 2027 (expected)</span></div>
+      <div class="item"><b>Diploma in Computer Science</b><span>TAR UMT · 2022 to 2025</span></div>
+      <div class="item"><b>Research and Development Intern</b><span>Intergo Furniture Sdn Bhd, Muar · Nov 2023 to Jan 2024. Measured products, drew dimensioned AutoCAD drawings and kept bills of materials up to date.</span></div>
+    </div>
+    <div>
+      <h3 style="margin:18px 0 16px">Skills</h3>
+      <dl class="sk">
+        <dt>Languages</dt><dd>C#, C++, C, Python, Java, JavaScript</dd>
+        <dt>Game development</dt><dd>Unity 6 (2D/3D), URP, Tilemap, Cinemachine, NavMesh, Animator, Input System</dd>
+        <dt>Game AI</dt><dd>Adaptive boss AI, finite state machines, NPC behaviour</dd>
+        <dt>Graphics</dt><dd>Shader Graph, Amplify Shader Editor, HLSL, OpenGL, DirectX</dd>
+        <dt>Tools</dt><dd>Git, GitHub, Visual Studio, Blender, AutoCAD, Photoshop</dd>
+        <dt>Spoken</dt><dd>English, Mandarin, Bahasa Melayu, Hokkien, Cantonese</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--red);color:#fff}
+.contact h2{font-size:clamp(32px,5vw,52px)}
+.contact p{max-width:52ch;opacity:.92}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.contact .btn{border-color:#fff;color:#fff}.contact .btn.solid{background:#fff;color:#a32616}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Looking for a junior game programmer?</h2>
+  <p>I'm open to junior game programmer and front-end developer roles. Email me at garenajong@gmail.com or call +60 10-535 8699.</p>
+  <div class="row">
+    <a class="btn solid" href="mailto:garenajong@gmail.com">Email me</a>
+    <a class="btn" href="resume.pdf">Download resume</a>
+    <a class="btn" href="https://github.com/">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/">LinkedIn</a>
+  </div>
+</div></section>
+<footer>Go Jun Yang · Kuala Lumpur, Malaysia</footer>
+
+<script>
+{
+const T=[
+ {k:'atk',name:'Attack',label:'Rushing in',counter:'Parry',line:'You keep rushing in. The boss parries.'},
+ {k:'dod',name:'Dodge',label:'Dodging',counter:'Delayed strike',line:'You dodge too early. The boss delays its strike.'},
+ {k:'far',name:'Back off',label:'Keeping away',counter:'Gap-close dash',line:'You keep your distance. The boss dashes in.'}
+];
+const STATES=['Idle','Chase','Strafe','Light hit','Heavy hit','Parry','Delayed strike','Gap-close dash','Recover','Stagger'];
+const WIN=10000,NEED=3,CD=4000;
+let log=[],last={},lastPick=null,repeat=0,timer=null;
+const bars=document.getElementById('bars'),ring=document.getElementById('ring'),say=document.getElementById('say'),moves=document.getElementById('moves');
+bars.innerHTML=T.map(t=>`<div class="bar"><span>${t.label}</span><div class="track"><div class="fill" id="f-${t.k}"></div></div><em id="n-${t.k}">0</em></div>`).join('');
+ring.innerHTML=STATES.map((s,i)=>`<div class="st" id="s${i}">${s}</div>`).join('');
+moves.innerHTML=T.map(t=>`<button type="button" data-k="${t.k}">${t.name}</button>`).join('');
+function state(name,ctr){document.querySelectorAll('.st').forEach(e=>e.classList.remove('on','ctr'));const i=STATES.indexOf(name);if(i>=0){const e=document.getElementById('s'+i);e.classList.add('on');if(ctr)e.classList.add('ctr')}}
+function draw(){const now=Date.now();log=log.filter(e=>now-e.t<WIN);
+ for(const t of T){const n=log.filter(e=>e.k===t.k).length;document.getElementById('n-'+t.k).textContent=n;const f=document.getElementById('f-'+t.k);f.style.width=Math.min(100,n/5*100)+'%';f.classList.toggle('hot',n>=NEED)}}
+function act(k){const now=Date.now();log.push({k,t:now});draw();
+ const t=T.find(x=>x.k===k),n=log.filter(e=>e.k===k).length;
+ const ready=!last[k]||now-last[k]>CD;
+ if(n>=NEED&&ready){repeat=lastPick===k?repeat+1:1;
+  if(repeat>2){say.textContent='The boss holds back so it stays unpredictable.';say.classList.remove('hit');state('Strafe');lastPick=null;return}
+  last[k]=now;lastPick=k;say.textContent=t.line;say.classList.add('hit');state(t.counter,true);
+  clearTimeout(timer);timer=setTimeout(()=>{state('Recover');say.classList.remove('hit');say.textContent='The boss recovers and keeps watching.'},1600)}
+ else{say.classList.remove('hit');say.textContent=n>=NEED?'Counter on cooldown. The boss waits for an opening.':'The boss is watching: '+t.label.toLowerCase()+'.';state(k==='far'?'Chase':k==='dod'?'Light hit':'Heavy hit')}}
+moves.addEventListener('click',e=>{const b=e.target.closest('button');if(b)act(b.dataset.k)});
+state('Idle');setInterval(draw,500);
+}
+</script>
+</body>
+</html>
