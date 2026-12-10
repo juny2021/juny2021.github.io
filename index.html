@@ -43,7 +43,7 @@ nav .btn{min-height:40px;padding:0 18px}
 </style>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top">Go Jun Yang</a>
-  <a class="l" href="#demo">Demo</a><a class="l" href="#projects">Projects</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
+  <a class="l" href="#demo">Demo</a><a class="l" href="#projects">Projects</a><a class="l" href="#vfx">VFX</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
   <a class="btn solid" href="resume.pdf">Resume</a>
 </div></nav>
 
@@ -213,6 +213,31 @@ nav .btn{min-height:40px;padding:0 18px}
       <p class="credit">A learning project. The sprites and art are third-party assets, not my own; my work is the code and level design.</p>
     </div>
   </article>
+</div></section>
+
+<style>
+.vfx{background:linear-gradient(180deg,var(--white),var(--bg))}
+.vfx .grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(26px,4vw,56px);align-items:center}
+.vfx .frame{box-shadow:0 30px 70px -26px rgba(229,83,47,.45)}
+.vfx .kicker{color:var(--red)}
+.vfx h3{font-size:clamp(30px,3.4vw,40px);margin-bottom:14px}
+.vfx p{color:#2b3f5c;margin:0 0 14px}
+.learn{margin-top:18px;padding:16px 18px;border-radius:14px;background:#fff1ec;border:1px solid #ffd3c6;font-size:15px;color:#7a2d1a}
+@media(max-width:880px){.vfx .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band vfx" id="vfx"><div class="wrap">
+  <h2 class="rv">VFX experiments</h2>
+  <p class="lead rv">Skill effects I'm building while learning visual effects, because a hit only feels powerful when the effect sells it.</p>
+  <div class="grid rv">
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/k7h5CjMFF6U" title="Skill VFX showcase" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div>
+      <p class="kicker">Learning in progress</p>
+      <h3>Character skill effects</h3>
+      <p>A set of player skill effects, including lightning, a tornado and a magic circle, built in Unity and triggered from a skill controller script.</p>
+      <div class="chips"><span>Shader Graph</span><span>VFX Graph</span><span>Amplify Shader Editor</span><span>Particle System</span><span>C#</span></div>
+      <p class="learn">I'm still early in my VFX journey, and I'm looking for a team where I can keep learning from experienced artists.</p>
+    </div>
+  </div>
 </div></section>
 
 <style>
